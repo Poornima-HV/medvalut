@@ -1,0 +1,132 @@
+I am building a frontend-only medical records web app called MedVault using HTML5, Bootstrap 5, and Vanilla JavaScript.
+I want a clean, minimal file structure, but all essential features must be included.
+
+⚙️ Tech Constraints:
+
+Only use HTML, Bootstrap 5, and Vanilla JavaScript
+
+Use localStorage to simulate login, sessions, and medical record data
+
+No backend or frameworks like React or Vue
+
+Use FontAwesome or Bootstrap icons
+
+Must be responsive and mobile-friendly
+
+🗂 Create only these HTML files:
+
+pgsql
+Copy
+Edit
+/index.html        ← Landing page (public)
+/login.html        ← Login form (public)
+/signup.html       ← Signup form (public)
+/dashboard.html    ← User hub (private) – contains Settings section
+/upload.html       ← Upload records page
+/records.html      ← View records + Share modal + Access logs
+/style.css         ← Custom styling
+/script.js         ← All JS logic here
+/assets/           ← Icons, sample files
+🧩 Page Requirements:
+
+index.html
+
+Hero section with value prop (secure storage, sharing, access logs)
+
+CTA button → leads to Signup
+
+Navbar with "Login" and "Contact"
+
+login.html
+
+Email, Password fields
+
+Show/hide password toggle
+
+"Login" button (disabled while submitting)
+
+Error message for invalid login
+
+Link to Signup
+
+signup.html
+
+Full name, email, password, confirm password
+
+Terms & Conditions checkbox
+
+Signup button (only enabled when form valid)
+
+Link to Login
+
+dashboard.html
+
+Welcome banner with user's name
+
+Navbar with: Upload, Records, Access Logs, Settings, Logout
+
+Sections:
+
+Quick Actions: Upload, View Records, Share
+
+Stats: Number of uploads, Last accessed, Pending requests
+
+Settings Section (no separate page):
+
+Show name/email
+
+Change password fields
+
+Delete account button (with modal)
+
+Logout button: On click, clear localStorage and redirect to login
+
+upload.html
+
+Upload file (PDF/Image)
+
+Description textbox
+
+Category dropdown (Prescription, Lab Report, Imaging)
+
+Encrypt before upload (checkbox – simulation only)
+
+Upload button → show “Uploaded successfully!” alert
+
+records.html
+
+Table listing uploaded records: File name, Category, Upload date
+
+Buttons: View, Share Access
+
+Bootstrap modal for sharing record:
+
+Select file
+
+Doctor’s email
+
+Access expiry (24 hrs, 48 hrs)
+
+Share button → Success message
+
+Below the records table, show Access Logs Table:
+
+Record Accessed, Accessed By, Timestamp, Status (Viewed/Pending)
+
+🔐 Interactivity:
+
+Use JS to simulate login/logout using localStorage
+
+Store mock uploaded records in localStorage and display dynamically
+
+Use modals and alerts for user feedback
+
+📌 Additional Notes:
+
+Navbar should be reusable across pages
+
+Use cards or tabbed layout for dashboard/settings
+
+Use JS to handle all actions (form validation, record listing, logout, etc.)
+
+👉 Please scaffold the full frontend for this structure. I will later add real logic to simulate functionality in script.js
