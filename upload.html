@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Records - MedVault</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="fas fa-shield-alt me-2"></i>MedVault
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="upload.html">
+                            <i class="fas fa-upload me-1"></i>Upload
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="records.html">
+                            <i class="fas fa-folder-open me-1"></i>Records
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <span id="userDisplayName">User</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#settings" data-bs-toggle="modal" data-bs-target="#settingsModal">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-primary text-white py-3">
+        <div class="container">
+            <h2 class="mb-0">
+                <i class="fas fa-upload me-2"></i>Upload Medical Records
+            </h2>
+            <p class="mb-0 opacity-75">Add new documents to your secure vault</p>
+        </div>
+    </div>
+
+    <!-- Upload Form -->
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div id="uploadSuccess" class="alert alert-success d-none" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <span id="uploadSuccessMessage">File uploaded successfully!</span>
+                        </div>
+
+                        <div id="uploadError" class="alert alert-danger d-none" role="alert">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <span id="uploadErrorMessage"></span>
+                        </div>
+
+                        <form id="uploadForm">
+                            <!-- File Upload -->
+                            <div class="mb-4">
+                                <label for="fileUpload" class="form-label">
+                                    <i class="fas fa-file me-2"></i>Select Medical Document
+                                </label>
+                                <input type="file" class="form-control" id="fileUpload" accept=".pdf,.jpg,.jpeg,.png" required>
+                                <div class="form-text">
+                                    Accepted formats: PDF, JPG, PNG (Max size: 10MB)
+                                </div>
+                            </div>
+
+                            <!-- File Preview -->
+                            <div id="filePreview" class="mb-4 d-none">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Selected File:</h6>
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-file-alt fa-2x text-primary me-3"></i>
+                                            <div>
+                                                <p class="mb-0 fw-bold" id="fileName"></p>
+                                                <small class="text-muted" id="fileSize"></small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="mb-4">
+                                <label for="description" class="form-label">
+                                    <i class="fas fa-comment me-2"></i>Description
+                                </label>
+                                <textarea class="form-control" id="description" rows="3" placeholder="Enter a brief description of this medical record..." required></textarea>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="mb-4">
+                                <label for="category" class="form-label">
+                                    <i class="fas fa-tags me-2"></i>Category
+                                </label>
+                                <select class="form-select" id="category" required>
+                                    <option value="">Select a category...</option>
+                                    <option value="prescription">
+                                        <i class="fas fa-prescription-bottle"></i> Prescription
+                                    </option>
+                                    <option value="lab-report">
+                                        <i class="fas fa-vial"></i> Lab Report
+                                    </option>
+                                    <option value="imaging">
+                                        <i class="fas fa-x-ray"></i> Imaging (X-ray, MRI, CT)
+                                    </option>
+                                    <option value="vaccination">
+                                        <i class="fas fa-syringe"></i> Vaccination Record
+                                    </option>
+                                    <option value="consultation">
+                                        <i class="fas fa-user-md"></i> Consultation Notes
+                                    </option>
+                                    <option value="other">
+                                        <i class="fas fa-folder"></i> Other
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- Encryption Option -->
+                            <div class="mb-4">
+                                <div class="card border-success">
+                                    <div class="card-body">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="encryptFile" checked>
+                                            <label class="form-check-label" for="encryptFile">
+                                                <i class="fas fa-lock text-success me-2"></i>
+                                                <strong>Encrypt before upload (Recommended)</strong>
+                                            </label>
+                                        </div>
+                                        <small class="text-muted">
+                                            End-to-end encryption ensures your medical records remain private and secure.
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Upload Button -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="dashboard.html" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary" id="uploadBtn">
+                                    <i class="fas fa-upload me-2"></i>
+                                    <span id="uploadBtnText">Upload Record</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Upload Tips -->
+                <div class="card mt-4 border-0 bg-light">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="fas fa-lightbulb text-warning me-2"></i>Upload Tips
+                        </h6>
+                        <ul class="mb-0">
+                            <li>Ensure documents are clear and readable</li>
+                            <li>Use descriptive filenames and descriptions</li>
+                            <li>Select the most appropriate category for easy organization</li>
+                            <li>Keep encryption enabled for maximum security</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
